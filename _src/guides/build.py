@@ -13,7 +13,7 @@ SITE = "https://www.100empire.com"
 UPDATED = "2026-11-21"
 UPDATED_TEXT = "Updated 21 November 2026"
 WA = "2347039934163"
-TOOLS_JS = "/js/tools.js?v=1"
+TOOLS_JS = "/js/tools.js?v=2"
 
 TPL = open("refunds.html", encoding="utf-8").read()
 HEAD_A = TPL[: TPL.index("<title>")]
@@ -97,9 +97,9 @@ def faq_ld(items):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items]}
 
 
-def article_ld(url, headline, desc):
+def article_ld(url, headline, desc, updated=UPDATED):
     return {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc,
-            "url": url, "mainEntityOfPage": url, "datePublished": UPDATED, "dateModified": UPDATED, "inLanguage": "en-NG",
+            "url": url, "mainEntityOfPage": url, "datePublished": UPDATED, "dateModified": updated, "inLanguage": "en-NG",
             "image": SITE + "/assets/og-image.jpg",
             "author": {"@type": "Person", "name": "Ikimi Clifford Festus", "url": SITE + "/about"},
             "publisher": {"@type": "Organization", "name": "100EMPIRE", "url": SITE + "/",
@@ -126,13 +126,13 @@ def ul(items):
     return '<ul class="legal-list">' + "".join("<li>%s</li>" % x for x in items) + "</ul>"
 
 
-def guide(slug, title, desc, headline, word, crumb, h1, sub, answer, sections, faqs, cta, aside_btns, related, page_key):
+def guide(slug, title, desc, headline, word, crumb, h1, sub, answer, sections, faqs, cta, aside_btns, related, page_key, updated=None):
     url = SITE + "/" + slug
     toc = "".join('<li><a href="#%s">%s</a></li>' % (sid, esc(h)) for sid, h, _ in sections) + '<li><a href="#faq">Questions people ask</a></li>'
     rel = "".join('<li><a class="text-link" href="%s">%s</a></li>' % (h, esc(t)) for t, h in related)
     aside = ('<aside class="legal-aside"><p class="legal-updated">%s</p><nav aria-label="On this page"><p class="footer-label">On this page</p>'
              '<ol class="legal-toc">%s</ol></nav><p class="footer-label">Also useful</p><ul class="legal-more">%s</ul>'
-             '<div class="gd-aside-cta">%s</div></aside>' % (UPDATED_TEXT, toc, rel, aside_btns))
+             '<div class="gd-aside-cta">%s</div></aside>' % (updated[1] if updated else UPDATED_TEXT, toc, rel, aside_btns))
     body = '<div class="gd-answer"><p class="gd-answer-h">The short answer</p><p>%s</p></div>' % answer
     for sid, h, content in sections:
         body += '<section class="legal-sec" id="%s"><h2>%s</h2>%s</section>' % (sid, esc(h), content)
@@ -140,7 +140,7 @@ def guide(slug, title, desc, headline, word, crumb, h1, sub, answer, sections, f
     body += cta
     main = (hero(word, [("Price guides", "/guides"), (crumb, None)], "Price guide · 2026", h1, sub) +
             '<section class="section legal gd"><div class="container legal-grid">%s<div class="legal-body">%s</div></div></section>' % (aside, body))
-    ld = [article_ld(url, headline, desc), crumbs_ld([("Price guides", SITE + "/guides"), (crumb, url)]), faq_ld(faqs)]
+    ld = [article_ld(url, headline, desc, updated[0] if updated else UPDATED), crumbs_ld([("Price guides", SITE + "/guides"), (crumb, url)]), faq_ld(faqs)]
     page(slug, title, desc, main, ld, page_key)
     return url
 
@@ -247,11 +247,20 @@ dog_url = guide(
 
 # ============================================================ WEDDINGS
 W_PKG = [
-    ("<a href=\"/weddings#packages\">Basic</a>", "₦150,000", "Up to 5 hours · 1 photographer · traditional or white wedding", "100+ edited photos online"),
-    ("<a href=\"/weddings#packages\">Premium</a>", "₦350,000", "Up to 8 hours · 1 photographer, 1 videographer · traditional and white wedding · drone shots if available", "200+ edited photos, 3–5 minute highlight video"),
-    ("<a href=\"/weddings#packages\">Gold</a>", "₦700,000", "Full day · 2 photographers, 2 videographers · pre-wedding shoot · social media teaser", "300+ edited photos, 5–10 minute cinematic film, full ceremony video"),
-    ("<a href=\"/weddings#packages\">Diamond</a>", "₦1,200,000", "Full day + preparations · everything in Gold · drone · same-day edit · luxury album design", "500+ edited photos, premium wedding film, documentary edit"),
-    ("<a href=\"/weddings#packages\">Elite</a>", "₦2,500,000+", "Multi-day and destination · full production team · printed luxury album · wedding website", "Feature-length film, luxury media collection"),
+    "Classic",
+    ("<a href=\"/weddings#classic\">Basic</a>", "₦150,000", "Up to 5 hours · 1 photographer · traditional or white wedding", "100+ edited photos online"),
+    ("<a href=\"/weddings#classic\">Premium</a>", "₦350,000", "Up to 8 hours · 1 photographer, 1 videographer · traditional and white wedding · drone shots if available", "200+ edited photos, 3–5 minute highlight video"),
+    ("<a href=\"/weddings#classic\">Gold</a>", "₦700,000", "Full day · 2 photographers, 2 videographers · pre-wedding shoot · social media teaser", "300+ edited photos, 5–10 minute cinematic film, full ceremony video"),
+    ("<a href=\"/weddings#classic\">Diamond</a>", "₦1,200,000", "Full day + preparations · everything in Gold · drone · same-day edit · luxury album design", "500+ edited photos, premium wedding film, documentary edit"),
+    ("<a href=\"/weddings#classic\">Elite</a>", "₦2,500,000+", "Multi-day and destination · full production team · printed luxury album · wedding website", "Feature-length film, luxury media collection"),
+    "Signature: bigger crew, cinema-grade cameras",
+    ("<a href=\"/weddings#signature\">Signature</a>", "₦2,000,000", "Full day + preparations · 2 photographers, 2 videographers · full-frame cinema cameras · drone", "500+ edited photos, 8–12 minute cinematic film, full ceremony video"),
+    ("<a href=\"/weddings#signature\">Signature Plus</a>", "₦2,500,000", "Everything in Signature · pre-wedding shoot · same-day edit · photobook", "500+ edited photos, cinematic film, same-day edit film"),
+    ("<a href=\"/weddings#signature\">Signature Luxe</a>", "₦3,000,000", "Traditional and white wedding over 2 days · luxury album · livestream", "Photos and films from both days, luxury printed album"),
+    "Cinema: your wedding as a film",
+    ("<a href=\"/weddings#cinema\">Film</a>", "₦3,500,000", "Full day + preparations · director and cinematographers on cinema cameras · full photo coverage · drone", "10–15 minute wedding short film, documentary edit, photo gallery"),
+    ("<a href=\"/weddings#cinema\">Feature</a>", "₦5,000,000", "Multi-day · everything in Film · love story short film", "Feature-length wedding film, love story film, photo gallery"),
+    ("<a href=\"/weddings#cinema\">Epic</a>", "₦7,500,000+", "Destination or multi-day · full production team", "Every film format, planned around your wedding"),
 ]
 W_ADD = [
     "Photo and film",
@@ -270,6 +279,8 @@ W_FAQ = [
      "Photo and video together start at ₦350,000 (Premium: a 3–5 minute highlight video and 200+ photos). A full-day cinematic film with a full ceremony video is ₦700,000 (Gold)."),
     ("How much does drone coverage cost?",
      "₦80,000 to ₦150,000 as an add-on. Diamond and Elite include drone coverage."),
+    ("What is the difference between Classic, Signature and Cinema?",
+     "Classic is our original range, from ₦150,000. Signature, from ₦2,000,000, adds a bigger crew and full-frame cinema cameras. Cinema, from ₦3,500,000, brings a film crew with cinema cameras and tells your wedding as a short or feature-length film."),
     ("Do you cover the traditional and white wedding?",
      "Yes. Premium and above cover both. If they are on different days, we plan the coverage hours across both dates."),
     ("Can we pay in instalments?",
@@ -280,15 +291,17 @@ W_FAQ = [
 w_url = guide(
     "wedding-photography-prices-abuja",
     "Wedding Photography & Video Prices in Abuja (2026) · 100EMPIRE",
-    "How much do wedding photographers and videographers cost in Abuja in 2026? Packages from ₦150,000, add-ons like drone and same-day edits, and how to budget.",
+    "How much do wedding photographers and videographers cost in Abuja in 2026? Classic packages from ₦150,000, Signature from ₦2,000,000 and Cinema films from ₦3,500,000, plus add-ons and how to budget.",
     "Wedding photography and videography prices in Abuja (2026)",
     "WEDDINGS", "Wedding photo prices", "Wedding photo and film prices",
     "What wedding photography and videography cost in Abuja in 2026, what each package includes, and the add-ons that change the price.",
     "Photo-only wedding coverage in Abuja starts at <b>₦150,000</b> for up to 5 hours. Photo and video together start at <b>₦350,000</b>, "
-    "a full-day cinematic package is <b>₦700,000</b>, and luxury coverage runs from ₦1,200,000 to ₦2,500,000 and above. These are 100EMPIRE’s 2026 prices.",
+    "and a full-day cinematic package is <b>₦700,000</b>. Signature packages, with a bigger crew and cinema-grade cameras, start at <b>₦2,000,000</b>, "
+    "and Cinema packages, which tell your wedding as a film, start at <b>₦3,500,000</b>. These are 100EMPIRE’s 2026 prices.",
     [
         ("packages", "Wedding packages and prices",
-         "<p>Every package includes professional editing and high-resolution online delivery.</p>" +
+         "<p>Packages come in three categories: Classic, our original range; Signature, with a bigger crew and cinema-grade cameras; and Cinema, which tells your wedding as a film. "
+         "Every package includes professional editing and high-resolution online delivery.</p>" +
          table(["Package", "Price", "Coverage and team", "You receive"], W_PKG, stack=True, nums=(1,))),
         ("addons", "Add-ons",
          "<p>Start from the closest package and add what you need.</p>" +
@@ -298,6 +311,7 @@ w_url = guide(
              "<b>Hours of coverage.</b> Five hours covers a ceremony and portraits. A full day adds preparations, the reception and the send-off.",
              "<b>Photo only, or photo and video.</b> Video needs its own operator and editing time.",
              "<b>Team size.</b> A second photographer or videographer catches both families, guests and details at the same time.",
+             "<b>Cameras.</b> Signature and Cinema packages are shot on cinema-grade cameras and lenses for a true film look.",
              "<b>Two events.</b> A traditional and a white wedding, especially on different days, need more hours.",
              "<b>Extras.</b> Drone, same-day edits, livestream, albums and prints are priced on top.",
              "<b>Travel.</b> Weddings in the FCT and Niger State are covered. Elsewhere, transport and accommodation are added at cost."])),
@@ -316,7 +330,7 @@ w_url = guide(
     btn_enq("Ask about your date", "Hello 100EMPIRE, I would like to check your availability for our wedding.", 'data-enq="weddings"') +
     btn("Budget planner", "/wedding-budget-planner"),
     [("Weddings", "/weddings"), ("Wedding budget planner", "/wedding-budget-planner"), ("All price guides", "/guides")],
-    "wedding-photography-prices-abuja")
+    "wedding-photography-prices-abuja", updated=("2026-11-27", "Updated 27 November 2026"))
 
 # ============================================================ WEBSITES
 WEB_CORE = [

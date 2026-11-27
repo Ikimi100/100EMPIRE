@@ -184,7 +184,7 @@
      ====================================================================== */
   function initBudget(root) {
     var KEY = "100e-wedding-budget";
-    var PHOTO = [["Basic, photos only", 150000], ["Premium, photo and video", 350000], ["Gold, full day", 700000], ["Diamond, full day + preparations", 1200000], ["Elite, multi-day (from)", 2500000]];
+    var PHOTO = [["Basic, photos only", 150000], ["Premium, photo and video", 350000], ["Gold, full day", 700000], ["Diamond, full day + preparations", 1200000], ["Elite, multi-day (from)", 2500000], ["Signature, full day + cinema cameras", 2000000], ["Signature Plus", 2500000], ["Signature Luxe, 2 days", 3000000], ["Cinema: Film", 3500000], ["Cinema: Feature", 5000000], ["Cinema: Epic (from)", 7500000]];
     var STAT = [["Digital suite", 45000], ["Classic suite, print and digital", 95000], ["Luxury suite", 180000]];
     var DEFAULTS = [
       ["Venue or hall"], ["Food and catering"], ["Drinks"], ["Photography and video", "photo"], ["Decoration and flowers"],

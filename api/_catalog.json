@@ -156,6 +156,41 @@
    "amount": 1200000
   },
   {
+   "id": "weddings--signature",
+   "group": "Weddings",
+   "name": "Signature",
+   "unit": "Full day + preparations",
+   "amount": 2000000
+  },
+  {
+   "id": "weddings--signature-plus",
+   "group": "Weddings",
+   "name": "Signature Plus",
+   "unit": "Full day + preparations",
+   "amount": 2500000
+  },
+  {
+   "id": "weddings--signature-luxe",
+   "group": "Weddings",
+   "name": "Signature Luxe",
+   "unit": "2 days",
+   "amount": 3000000
+  },
+  {
+   "id": "weddings--film",
+   "group": "Weddings",
+   "name": "Film",
+   "unit": "Full day + preparations",
+   "amount": 3500000
+  },
+  {
+   "id": "weddings--feature",
+   "group": "Weddings",
+   "name": "Feature",
+   "unit": "Multi-day",
+   "amount": 5000000
+  },
+  {
    "id": "wedding-stationery--digital-suite",
    "group": "Wedding stationery",
    "name": "Digital suite",
